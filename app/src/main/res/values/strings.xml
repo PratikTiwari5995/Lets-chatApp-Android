@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">ChatApp</string>
+    <string name="back">Back</string>
+    <string name="chat">Chat</string>
+    <string name="online">online</string>
+    <string name="call">Call</string>
+    <string name="more_options">More options</string>
+    <string name="emoji">Emoji</string>
+    <string name="message_hint">Message</string>
+    <string name="attach">Attach</string>
+    <string name="send">Send</string>
+</resources>
