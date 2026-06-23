@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="@drawable/gradient_bg">
 
-    <!-- Decorative glow circles (same as login) -->
+    <!-- Decorative glow circles -->
     <View
         android:layout_width="220dp"
         android:layout_height="220dp"
@@ -46,6 +46,20 @@
             android:textStyle="bold"
             android:layout_marginBottom="20dp"/>
 
+        <!-- Name Field -->
+        <EditText
+            android:id="@+id/etRegisterName"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:background="@drawable/glass_input"
+            android:hint="Full Name"
+            android:textColorHint="#BDBDBD"
+            android:textColor="#FFFFFF"
+            android:paddingHorizontal="16dp"
+            android:inputType="textPersonName"
+            android:autofillHints="name"
+            android:layout_marginBottom="16dp"/>
+
         <!-- Email Field -->
         <EditText
             android:id="@+id/etRegisterEmail"
@@ -57,6 +71,7 @@
             android:textColor="#FFFFFF"
             android:paddingHorizontal="16dp"
             android:inputType="textEmailAddress"
+            android:autofillHints="emailAddress"
             android:layout_marginBottom="16dp"/>
 
         <!-- Password Field -->
@@ -70,6 +85,7 @@
             android:textColor="#FFFFFF"
             android:paddingHorizontal="16dp"
             android:inputType="textPassword"
+            android:autofillHints="password"
             android:layout_marginBottom="20dp"/>
 
         <!-- Register Button -->

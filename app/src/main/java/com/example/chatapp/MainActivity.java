@@ -11,6 +11,8 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.auth.FirebaseAuth;
 
+import java.security.PrivateKey;
+
 public class MainActivity extends AppCompatActivity {
 
     EditText etEmail, etPassword;
@@ -81,6 +83,7 @@ public class MainActivity extends AppCompatActivity {
                             if (mAuth.getCurrentUser() != null
                                     && mAuth.getCurrentUser().isEmailVerified()) {
 
+
                                 Toast.makeText(
                                         MainActivity.this,
                                         "Login Successful",
@@ -93,7 +96,6 @@ public class MainActivity extends AppCompatActivity {
                                 );
 
                                 intent.putExtra("email", email);
-
                                 startActivity(intent);
                                 finish();
 

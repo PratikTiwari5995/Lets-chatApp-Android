@@ -32,9 +32,11 @@ public class ChatActivity extends AppCompatActivity {
 
         String userName =
                 getIntent().getStringExtra("name");
+        String uid =
+                getIntent().getStringExtra("uid");
 
         tvChatTitle.setText(
-                userName
+                userName + " (" + uid + ")"
         );
 
         // Create ArrayList

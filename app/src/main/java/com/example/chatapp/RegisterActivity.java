@@ -10,10 +10,11 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.FirebaseDatabase;
 
 public class RegisterActivity extends AppCompatActivity {
 
-    EditText etRegisterEmail, etRegisterPassword;
+    EditText etRegisterEmail, etRegisterPassword, etRegisterName;
     Button btnRegister, btnLoginPage;
     FirebaseAuth mAuth;
 
@@ -26,8 +27,10 @@ public class RegisterActivity extends AppCompatActivity {
 
         etRegisterEmail = findViewById(R.id.etRegisterEmail);
         etRegisterPassword = findViewById(R.id.etRegisterPassword);
+        etRegisterName = findViewById(R.id.etRegisterName);
         btnRegister = findViewById(R.id.btnRegister);
         btnLoginPage = findViewById(R.id.btnLoginPage);
+
 
         btnRegister.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -40,6 +43,11 @@ public class RegisterActivity extends AppCompatActivity {
 
                 String password =
                         etRegisterPassword.getText()
+                                .toString()
+                                .trim();
+
+                String name =
+                        etRegisterName.getText()
                                 .toString()
                                 .trim();
 
@@ -61,6 +69,21 @@ public class RegisterActivity extends AppCompatActivity {
                         if (task.isSuccessful()) {
                             mAuth.getCurrentUser().
                                     sendEmailVerification();
+                            String uid =
+                                    mAuth.getCurrentUser().getUid();
+
+
+                            User user = new User(
+                                    name,
+                                    email,
+                                    uid
+                            );
+
+                            FirebaseDatabase.getInstance()
+                                            .getReference()
+                                            .child("users")
+                                            .child(uid)
+                                        .setValue(user);
 
 
                             Toast.makeText(
@@ -68,7 +91,6 @@ public class RegisterActivity extends AppCompatActivity {
                                     "Verification Email Sent Verify and Login",
                                     Toast.LENGTH_LONG
                             ).show();
-
                              Intent intent = new Intent(
                                      RegisterActivity.this,
                                      MainActivity.class

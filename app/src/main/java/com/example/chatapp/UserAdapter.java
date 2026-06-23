@@ -31,6 +31,7 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserViewHolder
     public void onBindViewHolder(@NonNull UserViewHolder holder, int position) {
         String name = users.get(position).getName();
         String email = users.get(position).getEmail();
+        String uid = users.get(position).getUid();
         holder.tvUserName.setText(name);
         holder.tvUserEmail.setText(email);
         // Sets first letter of name as avatar (e.g "R" for Rahul)
@@ -44,6 +45,7 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserViewHolder
                     ChatActivity.class
             );
             intent.putExtra("name", name);
+            intent.putExtra("uid", uid);
             v.getContext().startActivity(intent);
         });
     }
