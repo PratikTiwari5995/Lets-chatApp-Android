@@ -1,24 +1,34 @@
 package com.example.chatapp;
 
 public class Message {
-    String text;
-    String time;
-    Boolean isSent;
 
+    private String text;
+    private String senderId;
+    private long timestamp;
 
-
-    public Message(String text, String time, Boolean isSent) {
-        this.text = text;
-        this.time = time;
-        this.isSent = isSent;
-
+    public Message() {
+        //  for Firebase
     }
+
+    public Message(
+            String text,
+            String senderId,
+            long timestamp) {
+
+        this.text = text;
+        this.senderId = senderId;
+        this.timestamp = timestamp;
+    }
+
     public String getText() {
         return text;
     }
 
-    public String getTime() { return time; }
+    public String getSenderId() {
+        return senderId;
+    }
 
-    public Boolean getIsSent() { return isSent; }
-
+    public long getTimestamp() {
+        return timestamp;
+    }
 }

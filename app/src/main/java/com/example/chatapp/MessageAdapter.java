@@ -1,26 +1,45 @@
 package com.example.chatapp;
 
-import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.firebase.auth.FirebaseAuth;
 
 import java.util.ArrayList;
 
 public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageViewHolder> {
 
     ArrayList<Message> messages;
+
     private static final int RECEIVED = 0;
     private static final int SENT = 1;
+
     public MessageAdapter(ArrayList<Message> messages) {
         this.messages = messages;
     }
 
+    @Override
+    public int getItemViewType(int position) {
+
+        String currentUid =
+                FirebaseAuth.getInstance()
+                        .getCurrentUser()
+                        .getUid();
+
+        if(messages.get(position)
+                .getSenderId()
+                .equals(currentUid)) {
+
+            return SENT;
+        }
+
+        return RECEIVED;
+    }
 
     @NonNull
     @Override
@@ -64,25 +83,13 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
         );
 
         holder.tvMessageTime.setText(
-                message.getTime()
+                "Now"
         );
-
     }
 
     @Override
     public int getItemCount() {
         return messages.size();
-
-    }
-
-    @Override
-    public int getItemViewType(int position) {
-
-        if(messages.get(position).getIsSent()) {
-            return SENT;
-        }
-
-        return RECEIVED;
     }
 
     public static class MessageViewHolder
@@ -90,7 +97,6 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
 
         TextView tvMessagePreview;
         TextView tvMessageTime;
-
 
         public MessageViewHolder(
                 @NonNull View itemView) {
@@ -106,8 +112,6 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
                     itemView.findViewById(
                             R.id.tvMessageTime
                     );
-
-
         }
     }
 }
